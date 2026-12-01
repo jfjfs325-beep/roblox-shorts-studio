@@ -75,10 +75,10 @@ main{min-width:0}.hero{padding:23px;background:linear-gradient(125deg,#312e81,#1
           <div class="field"><label>Video title</label><input id="uploadTitle" placeholder="Your Shorts title"></div>
           <div class="field"><label>Description</label><textarea id="uploadDescription" placeholder="Description + hashtags"></textarea></div>
           <div class="field"><label>Visibility</label><select id="visibility"><option value="private">Private (recommended for testing)</option><option value="unlisted">Unlisted</option><option value="public">Public</option></select></div>
-          <button disabled title="Requires secure server and YouTube OAuth setup">Connect YouTube (backend required)</button>
-          <button class="secondary" id="downloadMetadata">Download upload metadata</button>
-          <p class="help">The “Connect YouTube” button is intentionally disabled. A static webpage cannot securely store OAuth client secrets or upload reliably by itself. The backend must handle OAuth tokens and YouTube API requests.</p>
-          <div id="publishStatus" class="output">Upload metadata can be downloaded now. Actual upload is not connected yet.</div>
+          <div class="actions"><button id="connectYoutube">Connect YouTube securely</button><button class="secondary" id="refreshYoutubeStatus">Check connection</button></div>
+          <p class="help">Connect opens Google's own consent page. Your Google password is never entered into this website. Uploads start as Private; review them in YouTube Studio before making them public.</p>
+          <div class="actions"><button id="uploadVideo">Upload selected video to YouTube</button><button class="secondary" id="downloadMetadata">Download upload metadata</button></div>
+          <div id="publishStatus" class="output">Not connected yet. Deploy the included backend and configure its environment variables first.</div>
         </div>
       </section>
       <section class="section" id="settings">
@@ -129,6 +129,11 @@ function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;do
 function download(name,data,type='application/json'){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('downloadAll').onclick=()=>download('roblox-shorts-production-pack.json',JSON.stringify({channel:"DNX Gods",target:"2 Shorts/day",language:"Hinglish",packs},null,2));
 $('downloadMetadata').onclick=()=>{const data={title:$('uploadTitle').value,description:$('uploadDescription').value,visibility:$('visibility').value,category:"Gaming",note:"Metadata only. No upload has occurred."};download('youtube-upload-metadata.json',JSON.stringify(data,null,2));$('publishStatus').textContent="Metadata JSON downloaded. No video was uploaded.";};
+async function checkYoutubeStatus(){try{const r=await fetch('/api/youtube/status',{credentials:'same-origin'});if(!r.ok)throw new Error('Backend not ready');const d=await r.json();$('publishStatus').textContent=d.connected?`Connected to YouTube${d.channelTitle?' as '+d.channelTitle:''}. Uploads default to Private.`:'Backend is running, but YouTube is not connected yet.';$('connectYoutube').textContent=d.connected?'Reconnect YouTube':'Connect YouTube securely';}catch(e){$('publishStatus').textContent='Backend not connected. Deploy this project as a Node web service and set the environment variables in README.md.';}}
+$('connectYoutube').onclick=()=>{window.location.href='/auth/youtube';};
+$('refreshYoutubeStatus').onclick=checkYoutubeStatus;
+$('uploadVideo').onclick=async()=>{const file=$('videoFile').files[0];const title=$('uploadTitle').value.trim();if(!file){$('publishStatus').textContent='Choose a finished MP4/video file first.';return;}if(!title){$('publishStatus').textContent='Enter a title first.';return;}if(!confirm('Upload this video to your connected YouTube channel? It will use the selected visibility setting.'))return;const fd=new FormData();fd.append('video',file);fd.append('title',title);fd.append('description',$('uploadDescription').value);fd.append('privacyStatus',$('visibility').value);$('publishStatus').textContent='Uploading… keep this page open. Large files can take time.';try{const r=await fetch('/api/youtube/upload',{method:'POST',body:fd,credentials:'same-origin'});const d=await r.json();if(!r.ok)throw new Error(d.error||'Upload failed');$('publishStatus').textContent=`Upload complete! Video ID: ${d.videoId}\nhttps://youtu.be/${d.videoId}\nVisibility: ${d.privacyStatus}. Review it in YouTube Studio.`;}catch(e){$('publishStatus').textContent='Upload failed: '+e.message+'\nTry again with a smaller MP4 and check the backend logs.';}};
+checkYoutubeStatus();
 </script>
 </body>
 </html>
