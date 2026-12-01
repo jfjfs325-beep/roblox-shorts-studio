@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111827">
+<title>AI Roblox Shorts Studio</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2d;--panel2:#18233b;--text:#f3f6ff;--muted:#a7b2cb;--line:#2a3652;--accent:#8b5cf6;--accent2:#22d3ee;--good:#34d399;--warn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#182343 0%,var(--bg) 55%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 14px;font-weight:700;color:white;background:linear-gradient(135deg,var(--accent),#6366f1)}button.secondary{background:#24314c;border:1px solid #3b4967}button.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}button:disabled{opacity:.5;cursor:not-allowed}
+.wrap{max-width:1150px;margin:auto;padding:18px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.brand{display:flex;gap:12px;align-items:center}.logo{width:45px;height:45px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#8b5cf6,#06b6d4);font-size:23px}.brand h1{font-size:19px;margin:0}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.pill{border:1px solid #37516c;background:#112a3a;color:#a5f3fc;padding:6px 10px;border-radius:99px;font-size:12px;white-space:nowrap}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px}.nav,.panel{background:rgba(18,26,45,.94);border:1px solid var(--line);border-radius:18px}.nav{padding:12px;height:max-content;position:sticky;top:12px}.nav button{width:100%;text-align:left;background:transparent;color:var(--muted);margin:3px 0;font-weight:600}.nav button.active,.nav button:hover{background:#263254;color:white}.nav small{display:block;padding:16px 10px 5px;color:#7484a5;text-transform:uppercase;letter-spacing:.1em;font-size:10px}
+main{min-width:0}.hero{padding:23px;background:linear-gradient(125deg,#312e81,#164e63);border-radius:18px;margin-bottom:16px;position:relative;overflow:hidden}.hero h2{margin:0 0 6px;font-size:25px;line-height:1.2}.hero p{margin:0;color:#d9e6ff;max-width:650px}.hero .stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.stat{padding:9px 12px;background:#0b10204c;border:1px solid #ffffff20;border-radius:12px;font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.panel{padding:18px;margin-bottom:14px}.panel h3{margin:0 0 12px;font-size:16px}.panel p.help{color:var(--muted);font-size:12px;margin:5px 0 12px}.field{margin-bottom:13px}.field label{display:block;font-size:12px;color:#b9c5df;margin-bottom:6px}.field input,.field textarea,.field select{width:100%;border:1px solid #354361;background:#0c1427;color:var(--text);border-radius:11px;padding:11px 12px;outline:none}.field textarea{min-height:95px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent2)}.actions{display:flex;gap:8px;flex-wrap:wrap}.output{white-space:pre-wrap;background:#0b1223;border:1px solid #283653;border-radius:12px;padding:13px;min-height:90px;font-size:13px;overflow-wrap:anywhere}.muted{color:var(--muted)}.tag{display:inline-block;border:1px solid #394967;background:#1b2942;border-radius:99px;padding:4px 8px;margin:3px 4px 0 0;font-size:11px;color:#d5def4}.notice{padding:12px;border-radius:12px;background:#302715;border:1px solid #71551d;color:#fde68a;font-size:12px}.success{background:#102c2b;border-color:#17645c;color:#a7f3d0}.section{display:none}.section.active{display:block}.steps{display:grid;gap:10px}.step{display:flex;gap:11px;align-items:flex-start}.num{width:28px;height:28px;border-radius:9px;background:#273657;display:grid;place-items:center;font-weight:800;flex:none}.step p{margin:2px 0;color:var(--muted);font-size:13px}.step strong{font-size:14px}.foot{color:#72809e;font-size:11px;text-align:center;padding:18px}.hidden{display:none!important}
+@media(max-width:780px){.wrap{padding:12px}.layout{grid-template-columns:1fr}.nav{position:static;display:flex;gap:5px;overflow-x:auto;padding:7px}.nav small{display:none}.nav button{white-space:nowrap;width:auto;flex:none;padding:9px 11px}.grid{grid-template-columns:1fr}.top{align-items:flex-start}.pill{display:none}.hero h2{font-size:22px}.panel{padding:14px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><div class="logo">🎬</div><div><h1>AI Roblox Shorts Studio</h1><p>Hinglish stories • thumbnails • SEO • publishing prep</p></div></div>
+    <div class="pill">FREE STARTER • LOCAL DEMO</div>
+  </header>
+  <div class="layout">
+    <nav class="nav">
+      <small>Studio</small>
+      <button class="active" data-tab="dashboard">⚡ Dashboard</button>
+      <button data-tab="story">🧠 Story generator</button>
+      <button data-tab="seo">🔎 SEO package</button>
+      <button data-tab="thumbnail">🖼️ Thumbnail prompt</button>
+      <button data-tab="publish">📤 YouTube publishing</button>
+      <button data-tab="settings">⚙️ Setup guide</button>
+    </nav>
+    <main>
+      <section class="section active" id="dashboard">
+        <div class="hero"><h2>Your Shorts production cockpit</h2><p>Create a production pack for two original Roblox-style Shorts a day. This starter works in your browser without an API key; connect real AI/video services later.</p><div class="stats"><div class="stat">📱 Mobile-first</div><div class="stat">🗣️ Hinglish</div><div class="stat">⏱️ 40–58 sec</div><div class="stat">💸 No paid API required for demo</div></div></div>
+        <div class="grid">
+          <div class="panel"><h3>Today's production</h3><p class="help">Draft two story packs. The built-in generator uses templates, not a live AI model.</p><div class="actions"><button id="generateBoth">Generate 2 story packs</button><button class="secondary" id="downloadAll">Download pack (.json)</button></div><div id="dashStatus" class="output" style="margin-top:12px">No stories generated yet. Start with “Generate 2 story packs”.</div></div>
+          <div class="panel"><h3>Production checklist</h3><div class="steps"><div class="step"><span class="num">1</span><div><strong>Generate story</strong><p>Hook, dialogue, scene list and twist.</p></div></div><div class="step"><span class="num">2</span><div><strong>Create visuals</strong><p>Use prompts in an image/video tool that allows your age and region.</p></div></div><div class="step"><span class="num">3</span><div><strong>Edit & export</strong><p>9:16 vertical, readable subtitles, licensed audio.</p></div></div><div class="step"><span class="num">4</span><div><strong>Review & publish</strong><p>Check title, audience setting and final video before upload.</p></div></div></div></div>
+        </div>
+        <div class="notice">Important: This is a working local dashboard prototype. It does not secretly connect to YouTube, generate actual video files, or call a live AI model. Those require authorized integrations and/or separate services.</div>
+      </section>
+      <section class="section" id="story">
+        <div class="panel"><h3>🧠 Hinglish story generator</h3><p class="help">Template-based local generator. Use the prompts with your chosen AI model for richer output.</p>
+          <div class="grid">
+            <div class="field"><label>Story theme</label><select id="theme"><option value="mystery">Mystery + twist</option><option value="friendship">Friendship / betrayal</option><option value="funny">Funny noob story</option><option value="survival">Survival challenge</option><option value="secret">Hidden secret</option></select></div>
+            <div class="field"><label>Setting</label><select id="setting"><option>Neon city at night</option><option>Abandoned school</option><option>Secret underground lab</option><option>Roblox village</option><option>Haunted mansion</option></select></div>
+          </div>
+          <div class="field"><label>Main character</label><input id="character" value="Avi, a curious Roblox noob"></div>
+          <div class="field"><label>Visual reference notes</label><textarea id="visual" placeholder="Describe your uploaded reference: blocky avatars, neon streets, wet reflections...">Blocky 3D Roblox-inspired avatars, neon blue/purple lighting, cinematic depth, expressive faces, consistent outfits, vertical 9:16.</textarea></div>
+          <div class="actions"><button id="makeStory">Generate story pack</button><button class="secondary" id="copyStory">Copy story pack</button></div>
+          <div id="storyOutput" class="output" style="margin-top:12px">Your story pack will appear here.</div>
+        </div>
+      </section>
+      <section class="section" id="seo">
+        <div class="panel"><h3>🔎 SEO package</h3><p class="help">Generate title ideas and metadata from your story. SEO can improve clarity/discovery but cannot guarantee virality.</p>
+          <div class="field"><label>Story summary</label><textarea id="seoStory" placeholder="Paste your story summary here"></textarea></div>
+          <div class="field"><label>Primary keyword</label><input id="keyword" value="Roblox Shorts Hindi"></div>
+          <div class="actions"><button id="makeSeo">Generate SEO package</button><button class="secondary" id="copySeo">Copy SEO</button></div>
+          <div id="seoOutput" class="output" style="margin-top:12px">Titles, description and hashtags will appear here.</div>
+        </div>
+      </section>
+      <section class="section" id="thumbnail">
+        <div class="panel"><h3>🖼️ Thumbnail prompt builder</h3><p class="help">Creates a prompt you can paste into an image generator. It does not render the image itself.</p>
+          <div class="field"><label>Story's biggest visual moment</label><textarea id="thumbMoment" placeholder="e.g. noob sees a glowing door open behind him">A shocked blocky noob discovers a glowing blue portal in a deserted neon city.</textarea></div>
+          <div class="field"><label>Thumbnail words (keep short)</label><input id="thumbWords" value="DOOR KE PEECHE KYA HAI?"></div>
+          <div class="actions"><button id="makeThumb">Build thumbnail prompt</button><button class="secondary" id="copyThumb">Copy prompt</button></div>
+          <div id="thumbOutput" class="output" style="margin-top:12px">Your image prompt will appear here.</div>
+        </div>
+      </section>
+      <section class="section" id="publish">
+        <div class="panel"><h3>📤 YouTube publishing</h3><p class="help">Secure integration plan. No account connection is active in this prototype.</p>
+          <div class="notice">Never enter your Google password here. OAuth must happen on Google's own sign-in page through a backend or approved integration.</div>
+          <div class="field" style="margin-top:14px"><label>Video file</label><input type="file" id="videoFile" accept="video/*"></div>
+          <div class="field"><label>Video title</label><input id="uploadTitle" placeholder="Your Shorts title"></div>
+          <div class="field"><label>Description</label><textarea id="uploadDescription" placeholder="Description + hashtags"></textarea></div>
+          <div class="field"><label>Visibility</label><select id="visibility"><option value="private">Private (recommended for testing)</option><option value="unlisted">Unlisted</option><option value="public">Public</option></select></div>
+          <button disabled title="Requires secure server and YouTube OAuth setup">Connect YouTube (backend required)</button>
+          <button class="secondary" id="downloadMetadata">Download upload metadata</button>
+          <p class="help">The “Connect YouTube” button is intentionally disabled. A static webpage cannot securely store OAuth client secrets or upload reliably by itself. The backend must handle OAuth tokens and YouTube API requests.</p>
+          <div id="publishStatus" class="output">Upload metadata can be downloaded now. Actual upload is not connected yet.</div>
+        </div>
+      </section>
+      <section class="section" id="settings">
+        <div class="panel"><h3>⚙️ Setup guide</h3><div class="steps">
+          <div class="step"><span class="num">1</span><div><strong>Use this dashboard locally</strong><p>Save this HTML file and open it in your Android browser. It needs no account or API key for the built-in templates.</p></div></div>
+          <div class="step"><span class="num">2</span><div><strong>Add real AI generation later</strong><p>Use a backend proxy for an AI API. Never put API keys in browser JavaScript. A free tier may have daily limits and can change.</p></div></div>
+          <div class="step"><span class="num">3</span><div><strong>Deploy free</strong><p>Static hosting such as GitHub Pages or Cloudflare Pages can host the front end. Backend functions, storage, and AI calls may have separate quotas.</p></div></div>
+          <div class="step"><span class="num">4</span><div><strong>Enable YouTube OAuth</strong><p>Create a Google Cloud project, enable YouTube Data API v3, configure OAuth consent and authorized redirect URLs, then implement server-side token storage and uploads.</p></div></div>
+          <div class="step"><span class="num">5</span><div><strong>Test privately first</strong><p>Use private uploads and manually review each video before enabling scheduled public publishing.</p></div></div>
+        </div></div>
+        <div class="panel"><h3>Recommended next build</h3><p class="help">To turn this prototype into a real service, add: (1) authenticated AI endpoint, (2) job queue for video renders, (3) secure YouTube OAuth backend, (4) encrypted token storage, (5) upload status/retry logs, and (6) a human review step.</p></div>
+      </section>
+      <div class="foot">AI Roblox Shorts Studio • Starter prototype • Draft data stays in this browser session unless you download it.</div>
+    </main>
+  </div>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+let packs=[];
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));}));
+function buildStory(theme, setting, character, visual, idx=1){
+ const data={
+ mystery:{title:"The Secret Door",hook:"Bhai, iss abandoned city mein ek door khud se glow kyun kar raha hai?!",beats:["Avi ko ek glowing blue door milta hai.","Door ke paas ek message flash hota hai: 'DON'T LOOK BACK'.","Avi handle touch karta hai aur city ki saari lights band ho jaati hain.","Uske peeche usi jaisa ek aur avatar khada hota hai.","Dono avatars ek saath bolte hain: 'Tum asli Avi nahi ho.'"],twist:"Camera mirror ki taraf jaata hai—reflection mein sirf ek avatar hai, aur woh smile kar raha hai."},
+ friendship:{title:"Best Friend Ka Secret",hook:"Mera best friend mujhe bachane aaya tha… ya trap karne?",beats:["Avi aur uska dost secret vault dhoondhte hain.","Dost kehta hai ki woh Avi ko kabhi betray nahi karega.","Vault khulte hi alarm baj jaata hai.","Avi ko screen par dost ka naam security log mein dikhta hai.","Dost kehta hai: 'Main tumhe andar aane se rok raha tha.'"],twist:"Vault ke andar treasure nahi, un dono ki missing memories ka record hota hai."},
+ funny:{title:"Noob Ka Impossible Plan",hook:"Is noob ne socha ek cardboard box usse invisible bana dega!",beats:["Avi cardboard box pehen kar guards ke saamne chalta hai.","Guards usse dekh kar bhi ignore karte hain.","Avi victory dance karne lagta hai.","Box ke upar 'FREE PIZZA' likha hota hai.","Saare guards box ke peeche bhaagne lagte hain."],twist:"Avi box hataata hai—andar pizza nahi, ek tiny dancing noob hota hai."},
+ survival:{title:"Last 10 Seconds",hook:"Roblox city delete hone wali hai—Avi ke paas sirf 10 seconds hain!",beats:["Sky par countdown start hota hai.","Avi ko exit portal rooftop par dikhta hai.","Bridge tootne lagta hai aur lights flicker karti hain.","Avi apne friend ko wapas lene ke liye rukta hai.","Countdown zero par pahunchta hai."],twist:"Sab white screen mein disappear hote hain… phir lobby mein pop up aata hai: 'LEVEL 2 UNLOCKED'."},
+ secret:{title:"Noob Ke Paas Hidden Power",hook:"Sab usse weak samajhte the… jab tak usne yeh button nahi dabaya!",beats:["Avi ko apni wrist par strange symbol dikhta hai.","Bullies usse challenge karte hain.","Symbol blue light se glow karne lagta hai.","Avi accidentally poori city ka time freeze kar deta hai.","Ek unknown voice bolti hai: 'Finally, you woke up.'"],twist:"Sky mein ek giant eye khulti hai aur Avi ke naam ka mission activate hota hai."}
+ };
+ const s=data[theme]||data.mystery;
+ return `SHORT ${idx}: ${s.title}\nDuration: 45–55 seconds | Format: 9:16 | Language: Hinglish\n\nHOOK (0–3s)\n${s.hook}\n\nSCENES\n0–3s: Extreme close-up of ${character}; shocked expression. Dialogue: “${s.hook}”\n3–10s: Establishing shot of ${setting}. ${s.beats[0]}\n10–18s: Medium tracking shot. ${s.beats[1]}\n18–27s: Fast cuts, rising tension. ${s.beats[2]}\n27–38s: Close-up and reaction shot. ${s.beats[3]}\n38–48s: Dramatic reveal. ${s.beats[4]}\n48–55s: TWIST: ${s.twist}\n\nVISUAL PROMPT (adapt for each shot)\n${visual} Roblox-inspired blocky 3D avatar, ${setting}, cinematic depth of field, expressive face, consistent outfit and proportions, dramatic blue/purple neon, polished game-engine render, vertical 9:16, no watermark, no random text. Maintain the same character design in every shot.\n\nAUDIO\nVoice: youthful natural Hinglish narration, clear and energetic; distinct voices for each character. Add subtle city ambience, rising suspense whoosh, and a short impact at the twist. Use only licensed/allowed audio.\n\nSUBTITLE NOTES\nUse 1–2 short lines at a time; highlight key words; keep captions away from the bottom UI area.\n\nPRODUCTION NOTE\nThis is a template draft. Expand dialogue naturally and verify timing during editing.`;
+}
+function makeOne(idx=1,themeOverride=null){
+ const theme=themeOverride||$('theme').value, setting=$('setting').value, character=$('character').value.trim()||"Avi, a curious Roblox noob", visual=$('visual').value.trim();
+ const story=buildStory(theme,setting,character,visual,idx);
+ const pack={id:idx,title:theme==="funny"?"Roblox Noob Ka Funny Plan 😭":"Roblox Noob Ne Secret Door Khol Diya 😱",theme,setting,story,seo:null,thumbnail:null,createdAt:new Date().toISOString()};
+ packs=packs.filter(p=>p.id!==idx);packs.push(pack);return pack;
+}
+$('makeStory').onclick=()=>{$('storyOutput').textContent=makeOne(packs.length+1).story; $('seoStory').value=$('storyOutput').textContent.split('\n').slice(0,8).join(' ');};
+$('generateBoth').onclick=()=>{const p1=makeOne(1,'mystery'),p2=makeOne(2,'funny');$('dashStatus').textContent=`Generated 2 draft packs:\n\n1. ${p1.title}\n${p1.story.slice(0,240)}...\n\n2. ${p2.title}\n${p2.story.slice(0,240)}...\n\nNext: review scripts, generate visuals, edit, and export.`;};
+$('copyStory').onclick=()=>copy($('storyOutput').textContent);
+function seoPack(story,keyword){const clean=story.replace(/\s+/g,' ').trim();const words=clean.split(/\s+/).slice(0,12).join(' ');return `TITLE OPTIONS\n1. ${keyword}: ${words} 😱 #Shorts\n2. Is Roblox Secret Ka Sach Kya Hai? 👀\n3. End Tak Dekho… Roblox Mein Yeh Kya Ho Gaya?!\n\nDESCRIPTION\n${clean.slice(0,500)}\nWatch till the end for the twist! Subscribe for original Hinglish Roblox stories.\n\nHASHTAGS\n#Roblox #RobloxShorts #HindiGaming #Hinglish #Shorts\n\nKEYWORDS\n${keyword}, Roblox story Hindi, Roblox Hinglish, Roblox mystery, Roblox short story\n\nReminder: choose a truthful title that matches the final edit. Tags and hashtags do not guarantee reach.`}
+$('makeSeo').onclick=()=>{const s=$('seoStory').value||"An original Hinglish Roblox story with a surprise twist.";const out=seoPack(s,$('keyword').value||"Roblox Shorts Hindi");$('seoOutput').textContent=out;packs.push({id:packs.length+1,seo:out});};
+$('copySeo').onclick=()=>copy($('seoOutput').textContent);
+$('makeThumb').onclick=()=>{$('thumbOutput').textContent=`Create a 16:9 YouTube thumbnail image, cinematic Roblox-inspired 3D blocky characters. Main moment: ${$('thumbMoment').value}. Dramatic neon blue and purple lighting, strong foreground/background separation, expressive shocked character, clean composition, high contrast, readable subject on a phone screen. Add the exact headline "${$('thumbWords').value}" in large bold legible lettering; keep text away from edges. No logos, no watermark, no extra text. Use original characters. Ensure the image accurately represents the story.`;};
+$('copyThumb').onclick=()=>copy($('thumbOutput').textContent);
+function copy(t){if(!t||t.includes("will appear here"))return;if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(()=>alert("Copied!")).catch(()=>fallbackCopy(t));}else fallbackCopy(t);}
+function fallbackCopy(t){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');alert("Copied!");}catch(e){alert("Select and copy the text manually.");}a.remove();}
+function download(name,data,type='application/json'){const blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$('downloadAll').onclick=()=>download('roblox-shorts-production-pack.json',JSON.stringify({channel:"DNX Gods",target:"2 Shorts/day",language:"Hinglish",packs},null,2));
+$('downloadMetadata').onclick=()=>{const data={title:$('uploadTitle').value,description:$('uploadDescription').value,visibility:$('visibility').value,category:"Gaming",note:"Metadata only. No upload has occurred."};download('youtube-upload-metadata.json',JSON.stringify(data,null,2));$('publishStatus').textContent="Metadata JSON downloaded. No video was uploaded.";};
+</script>
+</body>
+</html>
